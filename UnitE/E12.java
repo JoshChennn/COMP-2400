@@ -6,26 +6,43 @@ public class E12 {
     var strings = new ArrayList<>(Arrays.asList("aaa", "b", "cc", "", "dddddd", "eeee", "f", "gg"));
   
     System.out.println("Print all strings whose length is 3 or greater:");
-    processStrings(strings, /* lambda */, /* lambda */);
+    processStrings(strings, string -> string.length() >= 3, string -> System.out.println(string));
 
     System.out.println("\nSort reverse alphabetically:");
-    strings.sort( /* lambda */ );
+    strings.sort( (a, b) -> {return b.compareTo(a);} );
     System.out.println(strings);
 
     System.out.println("\nOn one line, print the lengths of all strings if they are not empty:");
-    processStrings(strings, /* lambda */, /* lambda */);
+    processStrings(strings, string -> string.length() != 0, string -> System.out.print(string.length() + " "));
     System.out.println();
 
     System.out.print("\nSort according to string length;");
     System.out.println(" use alphabetical order if two strings have the same length:");
     strings.sort(
-      /* multi-line lambda */
+      (a, b) -> {
+        if (b.length() == a.length()) {
+            return a.compareTo(b);
+        }
+        else if (a.length() < b.length()) {
+            return -1;
+        }
+        else {
+            return 1;
+        }
+      }
     );
     System.out.println(strings);
 
     // compare the first letter of the two strings, returning true or false:
     BiPredicate<String, String> pred = 
-      /* multi-line lambda */
+      (a, b) -> {
+        if (a.length() > 0 && b.length() > 0) {
+            return a.charAt(0) < b.charAt(0);
+        }
+        else {
+            return false;
+        }
+      }
     ;
     System.out.println("\nCopy all strings whose first letter is alphabetically greater than the second parameter into a new list:");
     System.out.println(assemble(strings, "d", pred));
