@@ -32,10 +32,42 @@ abstract class Item {
   public void add(Item next) {
     // should probably also assign this.next to something first
     this.next = next;
+    System.out.println("super");
   }
   public void print() {
     if (next != null) {
       next.print();
     }
   }
+}
+
+class IntItem extends Item {
+    int number;
+    Item next;
+    public IntItem(int number, IntItem next) {
+        super(next);
+        this.number = Integer.valueOf(number + "" + next.number);
+    }
+    public IntItem(int number) {
+        this.number = number;
+    }
+    public void add(IntItem next) {
+      //super.add(next);
+      System.out.println("sub" + next.number);
+    }
+    // public void add(Item next) {
+    //   if (next.number != null) {
+
+    //   }
+    //     number = Integer.valueOf(number + "" + next.number);
+    // }
+    public void print() {
+        // if (next != null) {
+        //     System.out.print(number + "" + next.number);
+        // }
+        // else {
+        //     System.out.print(number);
+        // }
+        System.out.print(number);
+    }
 }
